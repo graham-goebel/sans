@@ -1,26 +1,35 @@
 import type { ReactNode } from 'react'
-import { Callout, Heading, Prose, Section, Stack, Text } from '@dovetail-ds/react'
-import { Masthead } from '../components/layout'
+import { Breadcrumbs, Callout, Heading, Prose, Section, Stack, Text } from '@dovetail-ds/react'
 import { site } from '../site'
 
 const UPDATED = 'September 2026'
 
-function InfoPage({ eyebrow, title, draft = false, children }: { eyebrow: string; title: string; draft?: boolean; children: ReactNode }) {
+interface ArticlePageProps {
+  /** The sidebar section the page belongs to, for the breadcrumb. */
+  section: string
+  title: string
+  /** Shows when the text was last changed; for the policy pages. */
+  dated?: boolean
+  draft?: boolean
+  children: ReactNode
+}
+
+/** A page of prose: breadcrumb, title and the text at reading width. */
+export function ArticlePage({ section, title, dated = false, draft = false, children }: ArticlePageProps) {
   return (
     <>
-      <Masthead />
       <Section spacing="compact" width="narrow">
         <Stack gap="xl">
           <Stack gap="sm">
-            <Text variant="eyebrow" tone="brand">
-              {eyebrow}
-            </Text>
+            <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: section }, { label: title }]} />
             <Heading level={1} size="display-md">
               {title}
             </Heading>
-            <Text variant="small" tone="secondary">
-              Last updated {UPDATED}
-            </Text>
+            {dated && (
+              <Text variant="small" tone="secondary">
+                Last updated {UPDATED}
+              </Text>
+            )}
           </Stack>
           {draft && (
             <Callout tone="caution" title="Draft">
@@ -38,7 +47,7 @@ function InfoPage({ eyebrow, title, draft = false, children }: { eyebrow: string
 
 export function AboutPage() {
   return (
-    <InfoPage eyebrow="About" title="About sans">
+    <ArticlePage section="Guides" title="About sans">
       <p>
         sans is a companion for people who eat gluten-free, whether for coeliac disease, a sensitivity or by choice.
         It gathers recipes, groceries and places to eat, with a clear note on how each one handles gluten.
@@ -83,13 +92,13 @@ export function AboutPage() {
         A place marked <strong>unverified</strong> hasn’t been confirmed with the place yet. Once it has, it shows when
         its details were last checked.
       </p>
-    </InfoPage>
+    </ArticlePage>
   )
 }
 
 export function PrivacyPage() {
   return (
-    <InfoPage eyebrow="Privacy" title="Privacy" draft>
+    <ArticlePage section="About" title="Privacy" dated draft>
       <p>
         sans doesn’t ask you for an account, and it doesn’t collect, store or sell personal information. There are no
         analytics, advertising trackers or cookies.
@@ -117,13 +126,13 @@ export function PrivacyPage() {
         If sans adds accounts, reviews or analytics, this page will be updated first to explain what is collected and
         why.
       </p>
-    </InfoPage>
+    </ArticlePage>
   )
 }
 
 export function TermsPage() {
   return (
-    <InfoPage eyebrow="Terms" title="Terms of use" draft>
+    <ArticlePage section="About" title="Terms of use" dated draft>
       <p>By using sans you agree to these terms.</p>
       <h2>Information only</h2>
       <p>
@@ -140,13 +149,13 @@ export function TermsPage() {
         Brand names and places belong to their owners. Photographs are credited on the photo credits page and used
         under their licences.
       </p>
-    </InfoPage>
+    </ArticlePage>
   )
 }
 
 export function CreditsPage() {
   return (
-    <InfoPage eyebrow="Credits" title="Photo credits">
+    <ArticlePage section="About" title="Photo credits">
       <p>
         Photographs in sans come from <a href="https://unsplash.com">Unsplash</a> and are used under the{' '}
         <a href="https://unsplash.com/license">Unsplash License</a>. Thank you to the photographers who share their
@@ -157,9 +166,9 @@ export function CreditsPage() {
         its own.
       </p>
       <p>
-        Headlines are set in Instrument Serif, licensed under the SIL Open Font License. Icons are from Lucide, under
+        Icons are from Heroicons, under the MIT License, and Lucide, under
         the ISC License. Maps use Leaflet, with map data © OpenStreetMap contributors and tiles © CARTO.
       </p>
-    </InfoPage>
+    </ArticlePage>
   )
 }

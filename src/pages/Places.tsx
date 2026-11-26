@@ -23,7 +23,7 @@ import { CoeliacNote } from '../components/CoeliacNote'
 import { FilterChips, type ChipOption } from '../components/FilterChips'
 import { DetailHero, ListingPage, MetaItem, NotFoundState } from '../components/layout'
 import { Rail } from '../components/Rail'
-import { useNearMe, useToggleSet } from '../hooks'
+import { useFilterParam, useNearMe } from '../hooks'
 import { usePreferences } from '../lib/preferences'
 import { useQuickView } from '../lib/quickView'
 import { scrimFor } from '../lib/scrim'
@@ -48,6 +48,8 @@ const chips: ChipOption<PlaceFilter>[] = [
   { id: 'market', label: 'Markets', icon: Store },
 ]
 
+const filterIds = chips.map((c) => c.id)
+
 // The map (and Leaflet) loads only when someone opens it.
 const PlacesMap = lazy(() => import('../components/PlacesMap'))
 
@@ -56,7 +58,7 @@ const PlacesMap = lazy(() => import('../components/PlacesMap'))
  * the list floated over it. The list is a tap away (?view=list).
  */
 export function PlacesPage() {
-  const [selected, toggle, clear] = useToggleSet<PlaceFilter>()
+  const [selected, toggle, clear] = useFilterParam(filterIds)
   const [params, setParams] = useSearchParams()
   const view = params.get('view') === 'list' ? 'list' : 'map'
   const [pickedId, setPickedId] = useState<string>()
@@ -203,7 +205,7 @@ export function PlaceDetail() {
         back={{ to: '/places', label: 'Back to all places' }}
         image={place.image}
         photoNote={unverified ? 'Illustrative photo' : undefined}
-        eyebrow={`${place.type} · ${place.neighborhood}, ${place.city}`}
+        eyebrow={`${place.type}, ${place.neighborhood}, ${place.city}`}
         title={place.name}
         dek={place.dek}
         meta={
@@ -213,7 +215,7 @@ export function PlaceDetail() {
             {place.rating !== undefined && (
               <MetaItem icon={<Star aria-hidden />}>
                 {place.rating.toFixed(1)}
-                {place.price && ` · ${place.price}`}
+                {place.price && `, ${place.price}`}
               </MetaItem>
             )}
             {place.lastChecked ? (

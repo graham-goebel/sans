@@ -30,7 +30,7 @@ export function ItemMenu({ path, title, onOpenFullPage, directionsTo }: ItemMenu
 
   const share = async () => {
     try {
-      await navigator.share({ title: `${title} · sans`, url })
+      await navigator.share({ title: `${title} on sans`, url })
       setOpen(false)
     } catch {
       // Cancelled, or not allowed: nothing to do.

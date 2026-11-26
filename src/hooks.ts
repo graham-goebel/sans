@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import type { LatLng } from './lib/geo'
 
 /** A set of toggled ids, for chip filters, optionally starting with some on. */
@@ -6,7 +7,28 @@ export function useToggleSet<T extends string>(initial: T[] = []) {
   const [selected, setSelected] = useState<T[]>(initial)
   const toggle = (id: T) =>
     setSelected((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]))
-  return [selected, toggle, () => setSelected([])] as const
+  return [selected, toggle, () => setSelected([]), setSelected] as const
+}
+
+/**
+ * Chip filters that the address can preset: `?filter=baking` opens a section
+ * with that chip on, so the sidebar can link straight to a subsection. Other
+ * chips (`always`, e.g. from preferences) stay on alongside it. Choosing a new
+ * subsection resets the chips; leaving the parameter off leaves them alone.
+ */
+export function useFilterParam<T extends string>(valid: readonly T[], always: T[] = []) {
+  const [params] = useSearchParams()
+  const raw = params.get('filter')
+  const fromUrl = valid.includes(raw as T) ? [raw as T] : []
+  const start = [...new Set([...always, ...fromUrl])]
+  const [selected, toggle, clear, set] = useToggleSet<T>(start)
+  const alwaysKey = always.join()
+  useEffect(() => {
+    if (raw === null) return
+    const next = [...alwaysKey.split(',').filter(Boolean), raw].filter((f): f is T => valid.includes(f as T))
+    set([...new Set(next)])
+  }, [raw, alwaysKey, valid, set])
+  return [selected, toggle, clear] as const
 }
 
 export type NearMeStatus = 'idle' | 'locating' | 'ready' | 'denied' | 'unavailable'

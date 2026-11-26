@@ -30,7 +30,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
         <span className="reviews-summary">
           <Stars rating={Math.round(average)} />
           <Text variant="small" tone="secondary" as="span">
-            {average.toFixed(1)} · {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}
+            {average.toFixed(1)} from {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}
           </Text>
         </span>
       </div>
@@ -43,7 +43,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
               <div className="review-byline">
                 <Avatar name={review.name} size="sm" />
                 <Text variant="small" as="span">
-                  {review.name} <span className="review-date">· {review.date}</span>
+                  {review.name} <span className="review-date">{review.date}</span>
                 </Text>
               </div>
             </Stack>

@@ -9,7 +9,7 @@ import { productChips } from '../lib/chips'
 import { Rail } from '../components/Rail'
 import { Reviews } from '../components/Reviews'
 import { scrimFor } from '../lib/scrim'
-import { useToggleSet } from '../hooks'
+import { useFilterParam } from '../hooks'
 import { avoidTrait, usePreferences } from '../lib/preferences'
 import { matchesProduct, type ProductFilter } from '../lib/filters'
 import { products } from '../data/products'
@@ -31,19 +31,17 @@ const chips: ChipOption<ProductFilter>[] = [
   { id: 'nut-free', label: 'Nut-free', icon: NutOff },
 ]
 
+const filterIds = chips.map((c) => c.id)
+
 export function ProductsPage() {
   const { preferences } = usePreferences()
-  const [selected, toggle, clear] = useToggleSet<ProductFilter>(preferences.avoid.map((a) => avoidTrait[a]))
+  const [selected, toggle, clear] = useFilterParam(filterIds, preferences.avoid.map((a) => avoidTrait[a]))
   const shown = products.filter((p) => matchesProduct(p, selected))
 
   return (
     <ListingPage
       eyebrow="Products"
-      title={
-        <>
-          The <em>good</em> shelf
-        </>
-      }
+      title="The good shelf"
       lead="Gluten-free groceries we’d buy again, tested for taste and texture, not just the label."
       chips={chips}
       selected={selected}

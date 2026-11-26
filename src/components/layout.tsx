@@ -1,28 +1,14 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, EmptyState, Heading, IconButton, Section, Stack, Text, VisuallyHidden } from '@dovetail-ds/react'
-import { ArrowLeft, CircleUserRound, SearchX } from '../icons'
+import { Breadcrumbs, Button, EmptyState, Heading, IconButton, Section, Stack, Text, VisuallyHidden } from '@dovetail-ds/react'
+import { ArrowLeft, SearchX } from '../icons'
 import { FilterChips, type ChipOption } from './FilterChips'
 import type { ChipSpec } from '../lib/chips'
-import { usePreferences } from '../lib/preferences'
 import { scrimStyle, type ScrimTone } from '../lib/scrim'
 import { ChipList } from './itemChips'
 
-export function Masthead() {
-  const { openSheet } = usePreferences()
-  return (
-    <Section spacing="none" style={{ paddingBlock: 'var(--dt-space-stack-lg)' }}>
-      <div className="masthead">
-        <a className="wordmark" href="#/" aria-label="sans, the gluten-free companion: home">
-          sans
-        </a>
-        <IconButton label="Your preferences" className="icon-secondary" onClick={openSheet}>
-          <CircleUserRound />
-        </IconButton>
-      </div>
-    </Section>
-  )
-}
+/** The section an item page belongs to, by its index path, for the breadcrumb. */
+const sectionNames: Record<string, string> = { '/recipes': 'Recipes', '/products': 'Products', '/places': 'Places' }
 
 /** A Button that moves to another page in the app. */
 export function ButtonLink({ to, ...props }: { to: string } & ComponentProps<typeof Button>) {
@@ -51,7 +37,7 @@ interface ListingPageProps<T extends string> {
   children: ReactNode
 }
 
-/** A section's index: masthead, an editorial intro, filter chips and a card grid. */
+/** A section's index: breadcrumb, an intro, filter chips and a card grid. */
 export function ListingPage<T extends string>({
   eyebrow,
   title,
@@ -70,14 +56,11 @@ export function ListingPage<T extends string>({
 }: ListingPageProps<T>) {
   return (
     <>
-      <Masthead />
       <Section spacing="compact">
         <Stack gap="xl">
           {title ? (
             <Stack gap="sm">
-              <Text variant="eyebrow" tone="brand">
-                {eyebrow}
-              </Text>
+              {eyebrow && <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: eyebrow }]} />}
               <Heading level={1} size="display-lg">
                 {title}
               </Heading>
@@ -134,14 +117,19 @@ interface DetailHeroProps {
 }
 
 /**
- * The top of an item page: a tall photograph bled edge to edge, with the
- * eyebrow and headline set over it and a back button in the corner (the nav
- * bar is hidden on these pages). The standfirst, facts and labels follow.
+ * The top of an item page: a breadcrumb, then a tall photograph bled edge to
+ * edge with the headline set over it and a back button in the corner. The
+ * standfirst, facts and labels follow.
  */
 export function DetailHero({ back, image, photoNote, eyebrow, title, dek, meta, chips, tone = 'ink' }: DetailHeroProps) {
   const navigate = useNavigate()
   return (
     <>
+      <Section spacing="none" style={{ paddingBlock: 'var(--dt-space-stack-md)' }}>
+        <Breadcrumbs
+          items={[{ label: 'Home', href: '#/' }, { label: sectionNames[back.to] ?? 'Back', href: `#${back.to}` }, { label: title }]}
+        />
+      </Section>
       <div className="detail-photo" style={scrimStyle(tone)}>
         <img src={image} alt="" />
         <IconButton label={back.label} className="icon-glass detail-back" size="lg" onClick={() => navigate(back.to)}>
@@ -149,7 +137,7 @@ export function DetailHero({ back, image, photoNote, eyebrow, title, dek, meta, 
         </IconButton>
         {photoNote && <span className="photo-note">{photoNote}</span>}
         <div className="detail-photo-text dark">
-          <Text variant="eyebrow" tone="inherit">
+          <Text variant="small" tone="inherit">
             {eyebrow}
           </Text>
           <Heading level={1} size="display-md">

@@ -33,7 +33,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         href={`#/recipes/${recipe.id}`}
         background={recipe.image}
         onMedia="white"
-        eyebrow={`${recipe.minutes} min · ${recipe.difficulty}`}
+        eyebrow={`${recipe.minutes} min, ${recipe.difficulty}`}
         title={recipe.title}
       />
       <FlagChips flags={recipe.flags} iconOnly />
@@ -139,7 +139,7 @@ export function PlaceCard({ place, miles }: { place: Place; miles?: number }) {
         eyebrow={
           miles === undefined
             ? `${place.neighborhood}, ${place.city}`
-            : `${formatMiles(miles)} · ${place.neighborhood}`
+            : `${formatMiles(miles)}, ${place.neighborhood}`
         }
         title={place.name}
         description={placeSummary(place)}

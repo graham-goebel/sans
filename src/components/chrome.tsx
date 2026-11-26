@@ -8,10 +8,19 @@ const footerLinks = [
   { href: '#/credits', label: 'Photo credits' },
 ]
 
+/** The name, struck through: sans, as in without gluten. Links home. */
+export function Wordmark() {
+  return (
+    <a className="wordmark" href="#/" aria-label="sans, the gluten-free companion: home">
+      sans
+    </a>
+  )
+}
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <span className="wordmark" style={{ fontSize: '1.5rem' }}>
+      <span className="wordmark" style={{ fontSize: '1.25rem' }}>
         sans
       </span>
       {site.sampleContent && (

@@ -17,10 +17,10 @@ export function safetyText(place: Place): string {
   return `Reported ${lowered}`
 }
 
-/** One line on how a place handles gluten, e.g. "Reported 100% gluten-free · $$". */
+/** One line on how a place handles gluten, e.g. "Reported 100% gluten-free, $$". */
 export function placeSummary(place: Place): string {
   const safety = safetyText(place)
-  return place.price ? `${safety} · ${place.price}` : safety
+  return place.price ? `${safety}, ${place.price}` : safety
 }
 
 // Denver places. Map coordinates come from OpenStreetMap Nominatim via
@@ -102,7 +102,7 @@ export const places: Place[] = [
     name: 'Quiero Arepas',
     type: 'restaurant',
     city: 'Denver',
-    neighborhood: 'LoHi · Avanti food hall',
+    neighborhood: 'LoHi, Avanti food hall',
     image: photo.restaurant[1],
     safety: 'dedicated',
     dek: 'Venezuelan arepas from a menu reported as 100% gluten-free, inside the Avanti food hall.',
@@ -183,7 +183,7 @@ export const places: Place[] = [
     description:
       'The owner is quoted as saying the café is 100% gluten-free and sources only certified gluten-free ingredients. Its Starfish Bakery bakes are described as gluten-free and vegan.',
     address: '1426 E 22nd Ave',
-    hours: 'Wed–Sun · 8am–2pm (reported)',
+    hours: 'Wed–Sun, 8am–2pm (reported)',
     locations: [{ lat: 39.74931, lng: -104.97014 }],
     order: ['Scones', 'Cookies', 'Cinnamon rolls (Sundays)', 'Donuts (Saturdays)'],
     precautions: [
@@ -408,7 +408,7 @@ export const places: Place[] = [
     name: 'Olive & Finch',
     type: 'cafe',
     city: 'Denver',
-    neighborhood: 'Cherry Creek · Uptown',
+    neighborhood: 'Cherry Creek and Uptown',
     image: photo.cafe[1],
     safety: 'gf-options',
     dek: 'A bakery-café with gluten-free items marked on the menu, in a shared kitchen.',
@@ -485,13 +485,13 @@ export const places: Place[] = [
     name: 'Natural Grocers',
     type: 'market',
     city: 'Denver',
-    neighborhood: 'RiNo · Leetsdale',
+    neighborhood: 'RiNo and Leetsdale',
     image: photo.market[0],
     safety: 'gf-options',
     dek: 'A Colorado grocer with gluten-free shelf labels and its own certified gluten-free mixes and pasta.',
     description:
       'Shoppers report gluten-free labels at the price tag. The store brand includes certified gluten-free baking mixes and rice and quinoa pasta.',
-    address: '3757 Brighton Blvd · 5231 Leetsdale Dr',
+    address: '3757 Brighton Blvd and 5231 Leetsdale Dr',
     locations: [{ label: 'Brighton Blvd', lat: 39.77293, lng: -104.97591 }, { label: 'Leetsdale Dr', lat: 39.70844, lng: -104.9255 }],
     order: ['Store-brand GF baking mixes', 'Certified GF pasta'],
     precautions: [{ kind: 'checked', text: 'Gluten-free shelf labels' }],
@@ -534,7 +534,7 @@ export const places: Place[] = [
     description:
       'Held outdoors on the second Saturday of the month, June to October. Organisers set strict requirements for vendors. Past vendors include Bosco Baking Co and SugarBee Cookie Company.',
     address: 'North lot by Chase Tower, 333 W Hampden Ave',
-    hours: '2nd Saturday, Jun–Oct · 9am–1pm (reported)',
+    hours: '2nd Saturday, Jun–Oct, 9am–1pm (reported)',
     locations: [{ lat: 39.65357, lng: -104.99243 }],
     order: ['Baked goods', 'Cookies', 'Mexican food'],
     precautions: [{ kind: 'checked', text: 'Organisers vet every vendor as gluten-free' }],

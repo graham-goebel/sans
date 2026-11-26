@@ -7,6 +7,7 @@
  */
 export {
   ArrowLeftIcon as ArrowLeft,
+  Bars3Icon as Menu,
   ArrowRightIcon as ArrowRight,
   ArrowTopRightOnSquareIcon as ArrowUpRight,
   ArrowUpOnSquareIcon as Share,

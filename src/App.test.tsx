@@ -40,15 +40,25 @@ describe('the shell', () => {
     expect(screen.getByRole('contentinfo').textContent).toMatch(/Prototype\..*unverified.*sample content/i)
   })
 
-  it('shows the nav on section pages', () => {
+  it('lists the sections in a sidebar', () => {
     visit('/recipes')
-    expect(screen.getByRole('link', { name: 'Recipes' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'All recipes' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Restaurants' })).toBeTruthy()
   })
 
-  it('hides the nav on an item page and offers a way back', () => {
+  it('keeps the sections on an item page and offers a way back', () => {
     visit(`/places/${places[0].id}`)
-    expect(screen.queryByRole('link', { name: 'Recipes' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'All recipes' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Back to all places' })).toBeTruthy()
+  })
+
+  it('opens a subsection from the sidebar with its filter already on', async () => {
+    visit('/')
+    await userEvent.click(screen.getAllByRole('link', { name: 'Baking' })[0])
+    expect(window.location.hash).toBe('#/recipes?filter=baking')
+    expect(screen.getByRole('button', { name: 'Baking' }).getAttribute('aria-pressed')).toBe('true')
+    const baking = recipes.filter((r) => r.category === 'baking').length
+    expect(screen.getByText(new RegExp(`^${baking} recipes? match your filters$`))).toBeTruthy()
   })
 
   it('marks an unverified place and lists its sources', () => {

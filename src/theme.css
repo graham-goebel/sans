@@ -8,46 +8,45 @@
  */
 
 :root {
-  /* Type: Instrument Serif for headlines, the system font for everything else. */
+  /* Type: the system font throughout, headings a weight heavier, at natural spacing. */
   --dt-font-family-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --dt-font-family-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --dt-font-family-serif: var(--dt-font-family-sans);
 
-  --dt-text-display-lg-family: var(--dt-font-family-serif);
-  --dt-text-display-md-family: var(--dt-font-family-serif);
-  --dt-text-display-sm-family: var(--dt-font-family-serif);
-  --dt-text-heading-xl-family: var(--dt-font-family-serif);
-  --dt-text-heading-lg-family: var(--dt-font-family-serif);
-  --dt-text-heading-md-family: var(--dt-font-family-serif);
-  --dt-text-heading-sm-family: var(--dt-font-family-serif);
+  --dt-text-display-lg-family: var(--dt-font-family-sans);
+  --dt-text-display-md-family: var(--dt-font-family-sans);
+  --dt-text-display-sm-family: var(--dt-font-family-sans);
+  --dt-text-heading-xl-family: var(--dt-font-family-sans);
+  --dt-text-heading-lg-family: var(--dt-font-family-sans);
+  --dt-text-heading-md-family: var(--dt-font-family-sans);
+  --dt-text-heading-sm-family: var(--dt-font-family-sans);
 
-  /* Instrument Serif ships one weight, and reads best at its natural spacing. */
-  --dt-text-display-lg-weight: var(--dt-font-weight-regular);
-  --dt-text-display-md-weight: var(--dt-font-weight-regular);
-  --dt-text-display-sm-weight: var(--dt-font-weight-regular);
-  --dt-text-heading-xl-weight: var(--dt-font-weight-regular);
-  --dt-text-heading-lg-weight: var(--dt-font-weight-regular);
-  --dt-text-heading-md-weight: var(--dt-font-weight-regular);
-  --dt-text-heading-sm-weight: var(--dt-font-weight-regular);
-  --dt-text-display-lg-tracking: -0.01em;
-  --dt-text-display-md-tracking: -0.01em;
-  --dt-text-display-sm-tracking: -0.005em;
+  --dt-text-display-lg-weight: var(--dt-font-weight-semibold);
+  --dt-text-display-md-weight: var(--dt-font-weight-semibold);
+  --dt-text-display-sm-weight: var(--dt-font-weight-semibold);
+  --dt-text-heading-xl-weight: var(--dt-font-weight-semibold);
+  --dt-text-heading-lg-weight: var(--dt-font-weight-semibold);
+  --dt-text-heading-md-weight: var(--dt-font-weight-semibold);
+  --dt-text-heading-sm-weight: var(--dt-font-weight-semibold);
+  --dt-text-display-lg-tracking: 0em;
+  --dt-text-display-md-tracking: 0em;
+  --dt-text-display-sm-tracking: 0em;
   --dt-text-heading-xl-tracking: 0em;
   --dt-text-heading-lg-tracking: 0em;
   --dt-text-heading-md-tracking: 0em;
-  --dt-text-heading-sm-tracking: 0.005em;
+  --dt-text-heading-sm-tracking: 0em;
 
-  /* Neutral: warm oat greys instead of pure greys. */
-  --dt-color-neutral-050: oklch(0.982 0.008 85);
-  --dt-color-neutral-100: oklch(0.958 0.013 84);
-  --dt-color-neutral-200: oklch(0.924 0.016 80);
-  --dt-color-neutral-300: oklch(0.866 0.018 78);
-  --dt-color-neutral-400: oklch(0.715 0.018 74);
-  --dt-color-neutral-500: oklch(0.556 0.017 70);
-  --dt-color-neutral-600: oklch(0.466 0.015 66);
-  --dt-color-neutral-700: oklch(0.373 0.013 62);
-  --dt-color-neutral-800: oklch(0.287 0.011 60);
-  --dt-color-neutral-900: oklch(0.205 0.009 60);
-  --dt-color-neutral-950: oklch(0.172 0.008 60);
+  /* Neutral: plain greys with the faintest warmth. */
+  --dt-color-neutral-050: oklch(0.982 0.002 85);
+  --dt-color-neutral-100: oklch(0.960 0.003 84);
+  --dt-color-neutral-200: oklch(0.924 0.004 80);
+  --dt-color-neutral-300: oklch(0.866 0.005 78);
+  --dt-color-neutral-400: oklch(0.715 0.006 74);
+  --dt-color-neutral-500: oklch(0.556 0.006 70);
+  --dt-color-neutral-600: oklch(0.466 0.006 66);
+  --dt-color-neutral-700: oklch(0.373 0.005 62);
+  --dt-color-neutral-800: oklch(0.287 0.004 60);
+  --dt-color-neutral-900: oklch(0.205 0.004 60);
+  --dt-color-neutral-950: oklch(0.172 0.003 60);
 
   /* Primary: tan through to burnt orange. */
   --dt-color-primary-050: oklch(0.974 0.014 75);
@@ -90,10 +89,10 @@
 }
 
 :root:not(.dark) {
-  /* An airy, barely-warm paper for the page; oat for the subtle bands. */
-  --dt-surface-base: oklch(0.991 0.005 85);
-  --dt-surface-raised: oklch(0.997 0.003 85);
-  --dt-surface-overlay: oklch(0.997 0.003 85);
+  /* A white page; light grey for the subtle bands and the sidebar. */
+  --dt-surface-base: oklch(1 0 0);
+  --dt-surface-raised: oklch(1 0 0);
+  --dt-surface-overlay: oklch(1 0 0);
   --dt-surface-subtle: var(--dt-color-neutral-100);
   --dt-surface-brand: var(--dt-color-primary-800);
   --dt-surface-brand-secondary: var(--dt-color-secondary-600);
@@ -111,13 +110,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Italic serif accents inside headlines: <em> in a Heading. */
-h1 em,
-h2 em,
-h3 em {
-  font-style: italic;
-}
-
 /* Icons. Heroicons carry no size of their own: default them to 24px, at
    zero specificity so any component's own icon sizing wins. Lucide's few
    food icons are drawn at Heroicons' lighter stroke to match. */
@@ -133,14 +125,91 @@ svg.lucide {
 
 /* ---------- App shell ---------- */
 
-.app-main {
-  /* Clear the floating nav. */
-  padding-bottom: calc(var(--dt-dim-32, 128px) + env(safe-area-inset-bottom));
+/* ---------- Shell: sidebar beside the page, a bar across the top ---------- */
+
+.shell {
+  --topbar-height: 56px;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  min-height: 100vh;
 }
 
-/* Item pages have no nav to clear. */
-.app-main--bare {
+.shell--collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shell-side {
+  background: var(--dt-surface-subtle);
+  border-right: var(--dt-border-width-default) solid var(--dt-border-subtle);
+}
+
+/* The column carries the background down the whole page; the list inside
+   stays put and scrolls on its own when it is taller than the screen. */
+.shell-side > nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border: 0 !important;
+}
+
+.shell--collapsed .shell-side {
+  display: none;
+}
+
+.shell-body {
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  gap: var(--dt-space-inline-sm);
+  padding: var(--dt-space-inset-xs) var(--dt-space-inset-md);
+  background: var(--dt-surface-base);
+  border-bottom: var(--dt-border-width-default) solid var(--dt-border-subtle);
+}
+
+.topbar-brand {
+  display: none;
+}
+
+.topbar-brand .wordmark {
+  font-size: 1.5rem;
+}
+
+.shell--collapsed .topbar-brand {
+  display: inline;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: var(--dt-space-inline-xs);
+  margin-left: auto;
+}
+
+.app-main {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Narrow screens: the sidebar lives in the drawer, and the name moves to the bar. */
+@media (max-width: 959px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shell-side {
+    display: none;
+  }
+
+  .topbar-brand {
+    display: inline;
+  }
 }
 
 /* iOS zooms the page when it focuses a field set under 16px; keep fields at 16px on touch screens. */
@@ -150,18 +219,11 @@ svg.lucide {
   }
 }
 
-.masthead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--dt-space-inline-md, 16px);
-}
-
 .wordmark {
-  font-family: var(--dt-font-family-serif);
-  font-size: 2rem;
+  font-family: var(--dt-font-family-sans);
+  font-weight: var(--dt-font-weight-semibold);
+  font-size: 1.75rem;
   line-height: 1;
-  letter-spacing: -0.01em;
   color: var(--dt-text-primary);
   text-decoration: none;
 }
@@ -349,7 +411,7 @@ svg.lucide {
 }
 
 .steps li::before {
-  content: counter(step, decimal-leading-zero);
+  content: counter(step);
   font-family: var(--dt-font-family-serif);
   font-size: 1.75rem;
   line-height: 1;
@@ -432,62 +494,6 @@ svg.lucide {
 }
 
 /* ---------- Navigation and search ---------- */
-
-.nav-dock {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 50;
-  pointer-events: none;
-}
-
-/* Keep the floating pill compact on wide screens instead of spanning the window. */
-.nav-dock > * {
-  max-width: 400px;
-  margin-inline: auto;
-  pointer-events: auto;
-}
-
-/* Icon-only nav: hide each item's visible label. BottomNav still names the
-   link with aria-label, so screen readers hear "Recipes". */
-.nav-dock a[aria-label] > span:last-child {
-  display: none;
-}
-
-/* ---------- Page transitions ---------- */
-
-.page {
-  animation: page-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-/* Photos ease in as they arrive instead of popping. */
-.page img {
-  animation: fade-in 700ms ease both;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page {
-    animation-name: fade-in;
-    animation-duration: 200ms;
-  }
-
-  .page img {
-    animation: none;
-  }
-}
 
 
 .result-thumb {
@@ -572,13 +578,11 @@ svg.lucide {
 }
 
 .icon-glass {
-  --dt-button-ghost-bg: var(--dt-surface-glass-strong);
-  --dt-button-ghost-bg-hover: var(--dt-surface-overlay);
-  --dt-button-ghost-bg-active: var(--dt-surface-overlay);
+  --dt-button-ghost-bg: var(--dt-surface-overlay);
+  --dt-button-ghost-bg-hover: var(--dt-surface-subtle);
+  --dt-button-ghost-bg-active: var(--dt-surface-subtle);
   --dt-button-ghost-fg: var(--dt-text-primary);
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: 0 2px 10px color-mix(in oklab, black 18%, transparent);
+  box-shadow: 0 1px 4px color-mix(in oklab, black 18%, transparent);
 }
 
 /* ---------- Detail photo ---------- */
@@ -804,15 +808,14 @@ svg.lucide {
   position: relative;
   isolation: isolate;
   z-index: 0;
-  margin-inline: calc(50% - 50vw);
-  height: 100svh;
+  height: calc(100svh - var(--topbar-height));
   overflow: hidden;
   /* A light, minimal map drawing shows until (or unless) the tiles load. */
   background: #f3efe7 url('./assets/map-placeholder.svg') center / cover;
 }
 
 .places-map--loading {
-  animation: fade-in 1.2s ease-in-out infinite alternate;
+  animation: map-wait 1.2s ease-in-out infinite alternate;
 }
 
 .places-map .leaflet-container {
@@ -824,9 +827,9 @@ svg.lucide {
   font-size: 0.625rem;
 }
 
-/* Lift the zoom buttons and credits clear of the floating nav. */
+/* Keep the zoom buttons and credits clear of the screen's bottom edge. */
 .places-map .leaflet-bottom {
-  bottom: calc(96px + env(safe-area-inset-bottom));
+  bottom: calc(var(--dt-space-stack-sm, 12px) + env(safe-area-inset-bottom));
 }
 
 .app-main--immersive {
@@ -855,12 +858,10 @@ svg.lucide {
   gap: var(--dt-space-inline-sm);
 }
 
-/* Tabs and chips sit on glass so they read over any part of the map. */
+/* Tabs and chips sit on solid white so they read over any part of the map. */
 .map-bar [role='tablist'] {
-  background: var(--dt-surface-glass-strong, rgb(255 255 255 / 0.9));
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: 0 2px 10px color-mix(in oklab, black 18%, transparent);
+  background: var(--dt-surface-overlay);
+  box-shadow: 0 1px 4px color-mix(in oklab, black 18%, transparent);
 }
 
 .map-overlay .chip-row {
@@ -869,10 +870,8 @@ svg.lucide {
 
 .map-overlay .chip-row > * {
   pointer-events: auto;
-  background: var(--dt-surface-glass-strong, rgb(255 255 255 / 0.9));
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: 0 2px 8px color-mix(in oklab, black 14%, transparent);
+  background: var(--dt-surface-overlay);
+  box-shadow: 0 1px 4px color-mix(in oklab, black 14%, transparent);
 }
 
 .map-overlay .chip-row > [aria-pressed='true'] {
@@ -1283,9 +1282,7 @@ svg.lucide {
 .partner-slot {
   place-items: end start;
   padding: var(--dt-space-inset-lg);
-  background:
-    radial-gradient(120% 90% at 100% 0%, var(--dt-color-primary-500), transparent 60%),
-    var(--dt-color-primary-700);
+  background: var(--dt-color-primary-700);
   color: var(--dt-color-white);
 }
 
@@ -1315,4 +1312,38 @@ svg.lucide {
 .partner-slot__text {
   font-size: var(--dt-font-size-sm);
   color: color-mix(in oklab, white 82%, transparent);
+}
+
+/* ---------- Home: the "start here" list ---------- */
+
+.link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--dt-space-stack-sm);
+}
+
+.link-list li {
+  display: grid;
+  gap: var(--dt-space-stack-2xs);
+  padding-block: var(--dt-space-stack-sm);
+  border-bottom: var(--dt-border-width-default) solid var(--dt-border-subtle);
+}
+
+.link-list li:last-child {
+  border-bottom: 0;
+}
+
+/* The one button in the list sits flush with the links above it. */
+.link-list button {
+  justify-self: start;
+  margin-inline: calc(-1 * var(--dt-space-inset-sm));
+}
+
+/* The map placeholder breathes while the tiles load. */
+@keyframes map-wait {
+  from {
+    opacity: 0.55;
+  }
 }

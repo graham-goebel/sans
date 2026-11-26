@@ -145,7 +145,7 @@ function preview({ kind, id }: QuickViewTarget): Preview | undefined {
   if (!place) return undefined
   const unverified = place.verification === 'unverified'
   return {
-    eyebrow: `${capitalise(place.type)} · ${place.neighborhood}, ${place.city}`,
+    eyebrow: `${capitalise(place.type)}, ${place.neighborhood}, ${place.city}`,
     title: place.name,
     image: place.image,
     photoNote: unverified ? 'Illustrative photo' : undefined,
